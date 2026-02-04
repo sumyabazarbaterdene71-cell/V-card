@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Valentine 💖</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe6f0, #ffd1e3 60%, #ffc1d9);
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: fixed;
+      font-size: 14px;
+      opacity: 0.8;
+      animation: sparkle 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      from { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #fff6fa);
+      width: 94%;
+      max-width: 360px;
+      border-radius: 30px;
+      padding: 26px 20px 30px;
+      text-align: center;
+      box-shadow:
+        0 20px 40px rgba(255,105,180,0.25),
+        inset 0 0 0 2px rgba(255,182,213,0.6);
+      position: relative;
+      animation: floatIn 1s ease;
+    }
+
+    @keyframes floatIn {
+      0% { transform: translateY(40px) scale(0.9); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .bubble {
+      background: linear-gradient(135deg, #fff0f7, #ffe0ef);
+      color: #ff4f9a;
+      padding: 8px 14px;
+      border-radius: 18px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 14px rgba(255,120,180,0.25);
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .character-wrap {
+      position: relative;
+      margin: 8px 0 12px;
+    }
+
+    .character {
+      font-size: 3.8rem;
+      animation: sway 2s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-4px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    .heart-hold {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff5fa2, #ff8dc7);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      box-shadow: 0 6px 16px rgba(255,95,162,0.45);
+    }
+
+    h1 {
+      margin: 10px 0 10px;
+      color: #ff4f9a;
+      font-size: 1.65rem;
+    }
+
+    p {
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      min-width: 120px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    .yes {
+      background: linear-gradient(135deg, #ff5fa2, #ff9fd0);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(255,95,162,0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .no {
+      background: #f7f7f7;
+      color: #888;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      color: #ff4f9a;
+      display: none;
+      animation: pop 0.6s ease;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -24px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="bubble" id="bubble">Hi my love 💕</div>
+
+    <div class="character-wrap">
+      <div class="character" id="character">🐰</div>
+      <div class="heart-hold">My heart is yours 💖</div>
+    </div>
+
+    <h1>Be my Valentine, Hishigzaya? 💘</h1>
+    <p>
+      Out of everyone in the world,<br>
+      my heart keeps choosing you. 💫<br><br>
+      Will you be mine this Valentine’s Day? 💕
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" onclick="moveNo(this)">No 🙃</button>
+    </div>
+
+    <div class="message" id="message">
+      Hishigzaya 💖<br>
+      I loved you—love, perhaps, still lingers,
+      a quiet flame that time could not undo. ✨<br>
+      Let fate be kind, let doubts grow still;
+      my soul, unguarded, turns to you. 💫<br><br>
+      If happiness is born of gentle truth,
+      then take this heart—unchanged, sincere.
+      I choose you, freely, now and evermore. 🕊️
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8c3f8a47a3.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const name = 'Hishigzaya';
+
+    const characters = ['🐰','🐱','🐻','🐶','🦊','🐼'];
+    const phrases = [
+      `Hi ${name}… 💖`,
+      'You are my favorite feeling 🥰',
+      'My heart feels calm with you 💫',
+      'I like you more than words 💕',
+      'Will you be mine? 💘'
+    ];
+
+    const charEl = document.getElementById('character');
+    const bubble = document.getElementById('bubble');
+    const music = document.getElementById('music');
+
+    let charIndex = 0;
+    let phraseIndex = 0;
+    let musicStarted = false;
+
+    charEl.addEventListener('click', () => {
+      charIndex = (charIndex + 1) % characters.length;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      charEl.textContent = characters[charIndex];
+      bubble.textContent = phrases[phraseIndex];
+      for (let i = 0; i < 10; i++) createHeart();
+    });
+
+    function sayYes() {
+      document.getElementById('message').style.display = 'block';
+      if (!musicStarted) {
+        music.play();
+        musicStarted = true;
+      }
+      for (let i = 0; i < 50; i++) createHeart();
+    }
+
+    function moveNo(btn) {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💖','💕','💘','✨'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // sparkles
+    setInterval(() => {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.textContent = ['✨','💫','🌸'][Math.floor(Math.random()*3)];
+      s.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 6000);
+    }, 900);
+  </script>
+</body>
+</html>
